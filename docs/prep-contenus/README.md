@@ -1,6 +1,6 @@
-# Contenus de préparation — récapitulatif (22 novembre 2026)
+# Contenus de préparation — récapitulatif (2 décembre 2026)
 
-Total : 65 modules, 616 leçons, 947 exercices (au départ : 14 modules, 28 leçons, 126 exercices). Le lot 09 (22 novembre 2026) ajoute le CAFOP : 26 modules, 224 leçons, 377 exercices, 4 programmes.
+Le pack contient **72 modules, 672 leçons, 1 061 exercices et 12 programmes**. Le lot CAFOP du 22 novembre 2026 a ajouté 26 modules, 224 leçons, 377 exercices et 4 programmes. L’enrichissement `CAFOP-ENRICH-2026-12` ajoute 7 modules au pack de référence, dont le brouillon INCLUSION révisé, avec 56 leçons et 114 exercices répartis entre les quatre parcours CAFOP. [Détail du lot](09-cafop.md#enrichissement-cafop-enrich-2026-12--2-décembre-2026)
 
 Détail des sources, annales analysées, limites et correspondances anciens → nouveaux codes de leçons : voir les rapports 01 à 09 de ce dossier.
 
@@ -124,6 +124,7 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Français | Étude de texte (CAFOP-FR-TEXTE) | 9 | 18 |
 | Français | Rédiger l’essai (CAFOP-FR-ESSAI) | 8 | 14 |
 | Français | Sujets de français corrigés (CAFOP-FR-SUJETS) | 8 | 14 |
+| Français | Lire l’implicite et restituer le sens (CAFOP-FR-IMPLICITE) | 8 | 16 |
 | Mathématiques | Nombres et opérations (CAFOP-MATH-NOMBRES) | 10 | 15 |
 | Mathématiques | Algèbre et statistiques du BEPC (CAFOP-MATH-ALGEBRE) | 8 | 14 |
 | Mathématiques | Géométrie du BEPC (CAFOP-MATH-GEOMETRIE) | 8 | 14 |
@@ -132,6 +133,7 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Mathématiques | Mesures et géométrie (CAFOP-MATH-MESURES) | 10 | 15 |
 | Mathématiques | Équations et problèmes (CAFOP-MATH-PROBLEMES) | 10 | 15 |
 | Mathématiques | Sujets de mathématiques corrigés (CAFOP-MATH-SUJETS) | 8 | 14 |
+| Mathématiques | Patrons, surfaces et troncs de solides (CAFOP-MATH-PATRONS) | 8 | 16 |
 | Culture générale | Culture générale des sujets récents (CAFOP-CG-IA) | 8 | 14 |
 | Culture générale | Les institutions de la Côte d’Ivoire (CG-INSTIT) | 8 | 14 |
 | Culture générale | EDHC : droits de l’homme et citoyenneté (CAFOP-CG-EDHC) | 8 | 14 |
@@ -141,6 +143,8 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Culture générale | Pays, capitales et géographie du monde (CAFOP-CG-PAYS) | 8 | 14 |
 | Culture générale | Sciences, santé et environnement (CAFOP-CG-SCIENCES) | 8 | 14 |
 | Culture générale | Littérature, arts et cinéma (CAFOP-CG-LETTRES) | 8 | 14 |
+| Culture générale | Patrimoines ivoiriens (CAFOP-CG-PATRIMOINE) | 8 | 16 |
+| Culture générale | Lumière, ombres et images (CAFOP-CG-OPTIQUE) | 8 | 16 |
 | Test psychotechnique | Réussir le test psychotechnique (CAFOP-PSYCHOTECH) | 8 | 14 |
 
 ## CAFOP-RECRUT — Concours exceptionnel d’instituteurs contractuels (2019)
@@ -152,12 +156,14 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Français | Étude de texte (CAFOP-FR-TEXTE) | 9 | 18 |
 | Français | Rédiger l’essai (CAFOP-FR-ESSAI) | 8 | 14 |
 | Français | Sujets de français corrigés (CAFOP-FR-SUJETS) | 8 | 14 |
+| Français | Lire l’implicite et restituer le sens (CAFOP-FR-IMPLICITE) | 8 | 16 |
 | Mathématiques | Nombres et opérations (CAFOP-MATH-NOMBRES) | 10 | 15 |
 | Mathématiques | Algèbre et statistiques du BEPC (CAFOP-MATH-ALGEBRE) | 8 | 14 |
 | Mathématiques | Géométrie du BEPC (CAFOP-MATH-GEOMETRIE) | 8 | 14 |
 | Mathématiques | Proportionnalité et pourcentages (CAFOP-MATH-PROP) | 10 | 15 |
 | Mathématiques | Équations et problèmes (CAFOP-MATH-PROBLEMES) | 10 | 15 |
 | Mathématiques | Sujets de mathématiques corrigés (CAFOP-MATH-SUJETS) | 8 | 14 |
+| Mathématiques | Patrons, surfaces et troncs de solides (CAFOP-MATH-PATRONS) | 8 | 16 |
 | Culture générale | Culture générale des sujets récents (CAFOP-CG-IA) | 8 | 14 |
 | Culture générale | Les institutions de la Côte d’Ivoire (CG-INSTIT) | 8 | 14 |
 | Culture générale | EDHC : droits de l’homme et citoyenneté (CAFOP-CG-EDHC) | 8 | 14 |
@@ -167,6 +173,8 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Culture générale | Pays, capitales et géographie du monde (CAFOP-CG-PAYS) | 8 | 14 |
 | Culture générale | Sciences, santé et environnement (CAFOP-CG-SCIENCES) | 8 | 14 |
 | Culture générale | Littérature, arts et cinéma (CAFOP-CG-LETTRES) | 8 | 14 |
+| Culture générale | Patrimoines ivoiriens (CAFOP-CG-PATRIMOINE) | 8 | 16 |
+| Culture générale | Lumière, ombres et images (CAFOP-CG-OPTIQUE) | 8 | 16 |
 
 ## CAFOP-IO — Ancien concours d’entrée des instituteurs ordinaires
 
@@ -179,6 +187,7 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Français | Étude de texte (CAFOP-FR-TEXTE) | 9 | 18 |
 | Français | Rédiger l’essai (CAFOP-FR-ESSAI) | 8 | 14 |
 | Français | Résumé et contraction de texte (FR-RESUME) | 8 | 14 |
+| Français | Lire l’implicite et restituer le sens (CAFOP-FR-IMPLICITE) | 8 | 16 |
 | Mathématiques | Nombres et opérations (CAFOP-MATH-NOMBRES) | 10 | 15 |
 | Mathématiques | Divisibilité, PGCD et PPCM (CAFOP-MATH-ARITH) | 9 | 15 |
 | Mathématiques | Proportionnalité et pourcentages (CAFOP-MATH-PROP) | 10 | 15 |
@@ -187,6 +196,7 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Mathématiques | Mesures et géométrie (CAFOP-MATH-MESURES) | 10 | 15 |
 | Mathématiques | Équations et problèmes (CAFOP-MATH-PROBLEMES) | 10 | 15 |
 | Mathématiques | Sujets de mathématiques corrigés (CAFOP-MATH-SUJETS) | 8 | 14 |
+| Mathématiques | Patrons, surfaces et troncs de solides (CAFOP-MATH-PATRONS) | 8 | 16 |
 | Culture générale | Histoire et géographie de la Côte d’Ivoire (CAFOP-CG-CI) | 8 | 14 |
 | Culture générale | Afrique et organisations internationales (CAFOP-CG-MONDE) | 8 | 14 |
 | Culture générale | Pays, capitales et géographie du monde (CAFOP-CG-PAYS) | 8 | 14 |
@@ -195,6 +205,8 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Culture générale | Les institutions de la Côte d’Ivoire (CG-INSTIT) | 8 | 14 |
 | Culture générale | EDHC : droits de l’homme et citoyenneté (CAFOP-CG-EDHC) | 8 | 14 |
 | Culture générale | Le système éducatif ivoirien et l’éducateur (EDU-SEI) | 7 | 12 |
+| Culture générale | Patrimoines ivoiriens (CAFOP-CG-PATRIMOINE) | 8 | 16 |
+| Culture générale | Lumière, ombres et images (CAFOP-CG-OPTIQUE) | 8 | 16 |
 
 ## CAFOP-PROF — Accès à la formation de professeur de CAFOP
 
@@ -203,6 +215,27 @@ Détail des sources, annales analysées, limites et correspondances anciens → 
 | Psychopédagogie | Psychopédagogie de l’adolescent (ENS-EDU-PSYCHOPEDA) | 9 | 14 |
 | Psychopédagogie | Psychopédagogie de l’enfant et didactique (CAFOP-PROF-PSYCHO) | 8 | 14 |
 | Psychopédagogie | Didactique et préparation de la classe (CAFOP-PROF-DIDACTIQUE) | 8 | 14 |
+| Psychopédagogie | Éducation inclusive, protection et partenariat (CAFOP-PROF-INCLUSION) | 8 | 18 |
+| Psychopédagogie | Métacognition et autorégulation des apprentissages (CAFOP-PROF-METACOGNITION) | 8 | 16 |
 | ECM et Fonction publique | Les institutions de la Côte d’Ivoire (CG-INSTIT) | 8 | 14 |
 | ECM et Fonction publique | Le système éducatif ivoirien et l’éducateur (EDU-SEI) | 7 | 12 |
 | ECM et Fonction publique | Fonction publique et déontologie (CAFOP-PROF-FONCPUB) | 8 | 14 |
+| ECM et Fonction publique | Carrière et cessation de fonctions (CAFOP-PROF-CARRIERE) | 8 | 16 |
+
+## Mettre en ligne du nouveau contenu sans redéploiement
+
+L’API relit la publication active de la base à chaque requête et l’app se met à jour par le manifeste :
+ajouter des modules ou des exercices ne demande **ni redéploiement Render ni nouvelle version de l’app**
+(sauf nouveau *type* d’exercice, qui demande du code).
+
+1. Ajouter ou compléter les fichiers `backend/data/prep/bibliotheque/*.js` et rattacher les nouveaux codes en
+   **fin** de matière dans `backend/data/prep/programmes.js`.
+2. `cd backend && npm run prep:publier` : reconstruit le pack puis affiche, **à blanc**, ce qui serait publié
+   sur la base du `.env` (modules ajoutés, parcours complétés, écarts refusés, modules non rattachés).
+3. `npm run prep:publier -- --apply` : sauvegarde la publication active dans `backend/data/prep/sauvegardes/`
+   (hors Git), puis publie tout en une seule génération. Le contenu est en ligne immédiatement.
+4. En cas de problème : `npm run prep:publier -- --annuler=<génération précédente>` (à blanc), puis avec `--apply`.
+
+Le script ne modifie ni ne retire jamais un module déjà publié. Il ne change un parcours publié que pour
+**ajouter** des modules en fin de matière ou des matières en fin de liste. Tout autre écart est seulement
+signalé et se traite depuis l’administration.

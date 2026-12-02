@@ -267,6 +267,7 @@ module.exports = [
         'CAFOP-FR-TEXTE',
         'CAFOP-FR-ESSAI',
         'CAFOP-FR-SUJETS',
+        'CAFOP-FR-IMPLICITE',
       ] },
       { nom: 'Mathématiques', modules: [
         'CAFOP-MATH-NOMBRES',
@@ -277,6 +278,7 @@ module.exports = [
         'CAFOP-MATH-MESURES',
         'CAFOP-MATH-PROBLEMES',
         'CAFOP-MATH-SUJETS',
+        'CAFOP-MATH-PATRONS',
       ] },
       { nom: 'Culture générale', modules: [
         'CAFOP-CG-IA',
@@ -288,6 +290,8 @@ module.exports = [
         'CAFOP-CG-PAYS',
         'CAFOP-CG-SCIENCES',
         'CAFOP-CG-LETTRES',
+        'CAFOP-CG-PATRIMOINE',
+        'CAFOP-CG-OPTIQUE',
       ] },
       { nom: 'Test psychotechnique', modules: [
         'CAFOP-PSYCHOTECH',
@@ -316,6 +320,7 @@ module.exports = [
         'CAFOP-FR-TEXTE',
         'CAFOP-FR-ESSAI',
         'CAFOP-FR-SUJETS',
+        'CAFOP-FR-IMPLICITE',
       ] },
       { nom: 'Mathématiques', modules: [
         'CAFOP-MATH-NOMBRES',
@@ -324,8 +329,9 @@ module.exports = [
         'CAFOP-MATH-PROP',
         'CAFOP-MATH-PROBLEMES',
         'CAFOP-MATH-SUJETS',
+        'CAFOP-MATH-PATRONS',
       ] },
-      { nom: 'Culture générale', modules: ['CAFOP-CG-IA', 'CG-INSTIT', 'CAFOP-CG-EDHC', 'EDU-SEI', 'CAFOP-CG-CI', 'CAFOP-CG-MONDE', 'CAFOP-CG-PAYS', 'CAFOP-CG-SCIENCES', 'CAFOP-CG-LETTRES'] },
+      { nom: 'Culture générale', modules: ['CAFOP-CG-IA', 'CG-INSTIT', 'CAFOP-CG-EDHC', 'EDU-SEI', 'CAFOP-CG-CI', 'CAFOP-CG-MONDE', 'CAFOP-CG-PAYS', 'CAFOP-CG-SCIENCES', 'CAFOP-CG-LETTRES', 'CAFOP-CG-PATRIMOINE', 'CAFOP-CG-OPTIQUE'] },
     ],
   },
   {
@@ -352,6 +358,7 @@ module.exports = [
         'CAFOP-FR-TEXTE',
         'CAFOP-FR-ESSAI',
         'FR-RESUME',
+        'CAFOP-FR-IMPLICITE',
       ] },
       { nom: 'Mathématiques', modules: [
         'CAFOP-MATH-NOMBRES',
@@ -362,8 +369,9 @@ module.exports = [
         'CAFOP-MATH-MESURES',
         'CAFOP-MATH-PROBLEMES',
         'CAFOP-MATH-SUJETS',
+        'CAFOP-MATH-PATRONS',
       ] },
-      { nom: 'Culture générale', modules: ['CAFOP-CG-CI', 'CAFOP-CG-MONDE', 'CAFOP-CG-PAYS', 'CAFOP-CG-SCIENCES', 'CAFOP-CG-LETTRES', 'CG-INSTIT', 'CAFOP-CG-EDHC', 'EDU-SEI'] },
+      { nom: 'Culture générale', modules: ['CAFOP-CG-CI', 'CAFOP-CG-MONDE', 'CAFOP-CG-PAYS', 'CAFOP-CG-SCIENCES', 'CAFOP-CG-LETTRES', 'CG-INSTIT', 'CAFOP-CG-EDHC', 'EDU-SEI', 'CAFOP-CG-PATRIMOINE', 'CAFOP-CG-OPTIQUE'] },
     ],
   },
   {
@@ -385,11 +393,14 @@ module.exports = [
         'ENS-EDU-PSYCHOPEDA',
         'CAFOP-PROF-PSYCHO',
         'CAFOP-PROF-DIDACTIQUE',
+        'CAFOP-PROF-INCLUSION',
+        'CAFOP-PROF-METACOGNITION',
       ] },
       { nom: 'ECM et Fonction publique', modules: [
         'CG-INSTIT',
         'EDU-SEI',
         'CAFOP-PROF-FONCPUB',
+        'CAFOP-PROF-CARRIERE',
       ] },
     ],
   },

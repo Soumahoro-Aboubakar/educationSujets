@@ -100,3 +100,6 @@ fatafalta-promo/videos/**/*.jpeg
 fatafalta-promo/videos/**/*.webp
 fatafalta-promo/assets/_generated/
 *.wav
+
+# Sauvegardes locales de publierNouveautes.js (contenu publié avant écriture)
+backend/data/prep/sauvegardes/
