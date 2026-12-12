@@ -12,18 +12,9 @@ const toInt = (value, fallback) => {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
 };
 
-// Site web public. En production, jamais localhost : sans FRONTEND_URL, le domaine officiel.
-const PRODUCTION_WEB_URL = 'https://fatafalta.com';
-const publicWebUrl = () => {
-  const configured = (process.env.FRONTEND_URL || '').trim().replace(/\/$/, '');
-  const isProduction = process.env.NODE_ENV === 'production';
-  if (configured && !(isProduction && /\/\/(localhost|127\.0\.0\.1)(:|$)/.test(configured))) return configured;
-  if (isProduction) {
-    console.warn(`[billing] FRONTEND_URL ${configured ? 'pointe vers localhost' : 'non défini'} en production : ${PRODUCTION_WEB_URL} utilisé.`);
-    return PRODUCTION_WEB_URL;
-  }
-  return 'http://localhost:3000';
-};
+// Site web public. En production, toujours le domaine officiel (jamais localhost ni Render).
+const { resolvePublicWebUrl } = require('./publicWebUrl');
+const publicWebUrl = () => resolvePublicWebUrl();
 
 const billing = {
   currency: 'XOF',

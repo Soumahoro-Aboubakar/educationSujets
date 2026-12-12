@@ -3,6 +3,7 @@ const AppError = require('../utils/errors');
 const PrepIdentite = require('../models/PrepIdentite');
 const PrepProgression = require('../models/PrepProgression');
 const PrepSignalement = require('../models/PrepSignalement');
+const PrepTentative = require('../models/PrepTentative');
 const identity = require('../services/prep/identityService');
 const progress = require('../services/prep/progressService');
 const content = require('../services/prep/contentService');
@@ -124,6 +125,25 @@ exports.attempt = asyncHandler(async (req, res) => {
   const r = out.resultats[0];
   if (!r.ok) throw new AppError(r.message, r.erreur === 'ESSAI_EPUISE' ? 402 : 400, undefined, r.erreur);
   res.json({ success: true, data: { ...r, droits: out.droits, progression: out.progressions[programme] } });
+});
+
+// GET /api/prep/exercices/:code/correction — fiche d'erreur (E30) d'un module téléchargé, dont la
+// clé n'est pas sur l'appareil. § 29 : jamais de réponse avant la tentative ; la correction n'est
+// donc rendue que si l'exercice figure dans le cahier d'erreurs de l'identité ou si une tentative
+// terminée (juste, seconde chance, concours blanc ou test) est enregistrée.
+exports.correction = asyncHandler(async (req, res) => {
+  const identite = await requireIdentity(req);
+  const code = String(req.params.code || '');
+  const found = /^[A-Za-z0-9_-]{1,80}$/.test(code) ? content.getExercise(code) : null;
+  if (!found) throw new AppError('Exercice inconnu', 404, undefined, 'EXERCICE');
+  const [erreur, terminee] = await Promise.all([
+    PrepProgression.exists({ identite: identite._id, [`etat.erreurs.${code}`]: { $exists: true } }),
+    PrepTentative.exists({ identite: identite._id, exercice: code, $or: [{ correct: true }, { essai: 2 }, { contexte: { $in: ['blanc', 'test'] } }] }),
+  ]);
+  if (!erreur && !terminee) throw new AppError('La correction s’affiche après ta tentative.', 403, undefined, 'PAS_DE_TENTATIVE');
+  const { exercice } = found;
+  res.set('Cache-Control', 'private, no-store');
+  res.json({ success: true, data: { code, cle: exercice.cle, explication: exercice.explication || null, raisonnement: exercice.raisonnement || null } });
 });
 
 // POST /api/prep/sync — actions faites hors ligne (§ 22)

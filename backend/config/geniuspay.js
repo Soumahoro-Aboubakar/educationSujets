@@ -19,6 +19,8 @@ const toInt = (value, fallback) => {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 };
 
+const { resolvePublicWebUrl } = require('./publicWebUrl');
+
 const readConfig = (env = process.env) => {
   const name = (env.GENIUSPAY_ENV || 'sandbox').toLowerCase();
   return {
@@ -32,7 +34,7 @@ const readConfig = (env = process.env) => {
     // Fenêtre anti-rejeu recommandée par GeniusPay : 5 minutes.
     webhookToleranceSeconds: toInt(env.GENIUSPAY_WEBHOOK_TOLERANCE_SECONDS, 300),
     // Pages de retour après paiement (purement informatives : seul le serveur valide un paiement).
-    publicWebUrl: (env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, ''),
+    publicWebUrl: resolvePublicWebUrl(env, { warn: false }),
   };
 };
 

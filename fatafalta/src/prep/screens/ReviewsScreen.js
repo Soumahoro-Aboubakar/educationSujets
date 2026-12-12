@@ -2,7 +2,7 @@ import Pressable from '../../components/ui/FeedbackPressable';
 import { useOpenSubscription } from '../../hooks/useAccountLink';
 import { useTheme, createThemedStyles } from '../../theme/ThemeProvider';
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowLeft, Play, RotateCcw } from 'lucide-react-native';
 import Text from '../../components/ui/Text';
@@ -19,8 +19,11 @@ import { ErrorNotebook } from '../ui/Illustrations';
 import BottomSheet from '../ui/BottomSheet';
 import { LockedSheet } from '../components/Sheets';
 import { sessionParams } from './SessionScreen';
+import { useQuery } from '@tanstack/react-query';
+import { needsServerGrading } from '../contentRepo';
+import prepApi from '../api';
 
-const describeAnswer = (ex, cle) => {
+const describeAnswerUnsafe = (ex, cle) => {
   const c = ex.contenu;
   switch (ex.type) {
     case 'qcm': return (cle.ids || []).map((id) => c.options.find((o) => o.id === id)?.texte).join(' · ');
@@ -34,6 +37,31 @@ const describeAnswer = (ex, cle) => {
     case 'numerique': return `${String(cle.valeur).replace('.', ',')}${c.unite ? ` ${c.unite}` : ''}`;
     default: return '';
   }
+};
+/** Bonne réponse lisible ; '' si la clé manque ou ne correspond pas au contenu (jamais de plantage). */
+const describeAnswer = (ex, cle) => {
+  if (!ex?.contenu || !cle) return '';
+  try { return describeAnswerUnsafe(ex, cle) || ''; } catch { return ''; }
+};
+
+/**
+ * Correction d'une fiche d'erreur. Les modules téléchargés n'ont pas la clé sur l'appareil
+ * (needsServerGrading) : elle est demandée au serveur, qui ne la rend qu'après une tentative.
+ */
+const useFicheCorrection = (exercice) => {
+  const local = Boolean(exercice) && !needsServerGrading(exercice);
+  const query = useQuery({
+    queryKey: ['prep', 'correction', exercice?.code],
+    queryFn: () => prepApi.correction(exercice.code),
+    enabled: Boolean(exercice) && !local,
+    staleTime: Infinity,
+    gcTime: 30 * 60 * 1000,
+    retry: 1,
+  });
+  if (!exercice) return { status: 'idle' };
+  if (local) return { status: 'ready', cle: exercice.cle, explication: exercice.explication, raisonnement: exercice.raisonnement };
+  if (query.data) return { status: 'ready', cle: query.data.cle, explication: query.data.explication, raisonnement: query.data.raisonnement };
+  return { status: query.isError ? 'error' : 'loading', retry: query.refetch, retrying: query.isFetching };
 };
 
 /** E29 — Révisions du jour / Cahier d'erreurs, E30 — Fiche d'erreur. */
@@ -52,6 +80,8 @@ const ReviewsScreen = ({ navigation, route }) => {
   const [chip, setChip] = useState('Toutes');
   const [fiche, setFiche] = useState(null);
   const [locked, setLocked] = useState(false);
+  const correction = useFicheCorrection(fiche?.found?.exercice);
+  const answer = correction.status === 'ready' ? describeAnswer(fiche?.found?.exercice, correction.cle) : '';
 
   const today = todayKey();
   const due = core.dueReviews(etat, today);
@@ -160,19 +190,35 @@ const ReviewsScreen = ({ navigation, route }) => {
         {fiche ? (
           <View style={{ gap: 12 }}>
             <Text variant="h3" style={styles.ink}>{fiche.found.exercice.consigne}</Text>
-            <View style={styles.answerBox}>
-              <Text variant="h3" style={{ color: colors.success }}>Bonne réponse</Text>
-              <Text variant="body" style={styles.ink}>{describeAnswer(fiche.found.exercice, fiche.found.exercice.cle)}</Text>
-            </View>
-            <Text variant="body" style={styles.ink}>{fiche.found.exercice.explication}</Text>
-            <View style={styles.retain}>
-              <Text variant="h3" style={{ color: brand.goldInk }}>{fiche.found.exercice.miniCours.titre}</Text>
-              <Text variant="body" style={styles.ink}>{fiche.found.exercice.miniCours.corps}</Text>
-            </View>
-            {fiche.found.exercice.raisonnement ? (
+            {correction.status === 'loading' ? (
+              <View style={[styles.answerBox, styles.answerPending]} accessibilityLiveRegion="polite">
+                <ActivityIndicator color={brand.burgundy} />
+                <Text variant="body" style={styles.muted}>Chargement de la correction…</Text>
+              </View>
+            ) : null}
+            {correction.status === 'error' ? (
+              <View style={styles.offlineBox}>
+                <Text variant="body" style={styles.ink}>La correction de cet exercice s’affiche en ligne. Vérifie ta connexion internet, puis réessaie.</Text>
+                <PrepButton title="Réessayer" variant="link" iconLeft={RotateCcw} loading={correction.retrying} onPress={() => correction.retry()} />
+              </View>
+            ) : null}
+            {answer ? (
+              <View style={styles.answerBox}>
+                <Text variant="h3" style={{ color: colors.success }}>Bonne réponse</Text>
+                <Text variant="body" style={styles.ink}>{answer}</Text>
+              </View>
+            ) : null}
+            {correction.status === 'ready' && correction.explication ? <Text variant="body" style={styles.ink}>{correction.explication}</Text> : null}
+            {fiche.found.exercice.miniCours?.corps ? (
+              <View style={styles.retain}>
+                {fiche.found.exercice.miniCours.titre ? <Text variant="h3" style={{ color: brand.goldInk }}>{fiche.found.exercice.miniCours.titre}</Text> : null}
+                <Text variant="body" style={styles.ink}>{fiche.found.exercice.miniCours.corps}</Text>
+              </View>
+            ) : null}
+            {correction.status === 'ready' && correction.raisonnement?.reference ? (
               <View style={{ gap: 4 }}>
                 <Text variant="h3" style={styles.ink}>Raisonnement de référence</Text>
-                <Text variant="body" style={styles.ink}>{fiche.found.exercice.raisonnement.reference}</Text>
+                <Text variant="body" style={styles.ink}>{correction.raisonnement.reference}</Text>
               </View>
             ) : null}
             <Text variant="caption" style={styles.muted}>{`Ratée ${fiche.rates} fois · dernière tentative ${ago(fiche.derniereTentative)}`}</Text>
@@ -212,6 +258,8 @@ const useStyles = createThemedStyles(({ brand, colors }) => {
     dotOn: { backgroundColor: colors.successSolid },
     sticky: { paddingHorizontal: 24, paddingTop: 24 },
     answerBox: { padding: 16, borderRadius: 16, backgroundColor: colors.successWash, gap: 6 },
+    answerPending: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: brand.sheet },
+    offlineBox: { padding: 16, borderRadius: 16, gap: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: brand.lineStrong, backgroundColor: brand.sheet },
     retain: { paddingVertical: 16, borderTopWidth: 1, borderBottomWidth: 1, borderColor: brand.line, gap: 8 },
   });
   return { styles };

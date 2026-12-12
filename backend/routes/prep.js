@@ -19,6 +19,7 @@ router.use(privateNoStore);
 router.post('/appareils', limits.publicWrite, prep.declareDevice);
 router.get('/droits', prep.getRights);
 router.get('/modules/:code', prep.getModule);
+router.get('/exercices/:code/correction', prep.correction);
 router.post('/exercices/:code/tentative', limits.publicWrite, prep.attempt);
 router.post('/exercices/:code/raisonnement', limits.publicWrite, prep.reasoning);
 router.post('/sync', limits.publicWrite, prep.sync);

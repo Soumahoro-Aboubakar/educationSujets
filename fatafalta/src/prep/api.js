@@ -33,6 +33,8 @@ export const prepApi = {
   progressions: (depuis) => api.get('/api/prep/progressions', { quietStatuses: [401, 404], params: depuis ? { depuis } : {}, headers: headers(), timeout: 12000 }).then(data),
   sync: (actions) => api.post('/api/prep/sync', { actions }, { ...quiet, headers: headers(), timeout: 20000 }).then(data),
   reasoning: (exercice, body) => api.post(`/api/prep/exercices/${exercice}/raisonnement`, body, { headers: headers(), timeout: 9000 }).then(data),
+  /** Correction d'un exercice déjà tenté (fiche d'erreur d'un module téléchargé, sans clé sur l'appareil). */
+  correction: (exercice) => api.get(`/api/prep/exercices/${encodeURIComponent(exercice)}/correction`, { quietStatuses: [403, 404], headers: headers(), timeout: 15000 }).then(data),
   ranking: (programme, periode = 'tout', { signal, ...page } = {}) => api.get(`/api/prep/programmes/${programme}/classement`, { ...quiet, params: { ...page, periode }, signal, headers: headers(), timeout: 12000 }).then(data),
   searchCandidates: (programme, q, periode = 'tout', signal) => api.get(`/api/prep/programmes/${programme}/candidats`, { ...quiet, params: { q, periode }, signal, headers: headers(), timeout: 12000 }).then(data),
   candidate: (programme, identite, periode = 'tout', signal) => api.get(`/api/prep/programmes/${programme}/candidats/${identite}`, { ...quiet, params: { periode }, signal, headers: headers(), timeout: 12000 }).then(data),

@@ -95,6 +95,23 @@ test('tentative : mini-cours sans réponse au 1er échec, correction au 2e, cahi
   assert.equal(second.body.data.droits.essai.joursUtilises, 1);
 });
 
+test('fiche d’erreur : correction refusée avant la tentative, rendue après', { skip }, async () => {
+  const { token } = await tokenFor('uuid-fiche');
+  const headers = { 'X-Prep-Token': token };
+  const avant = await call('GET', '/exercices/MATH-LNEXP-E02/correction', null, headers);
+  assert.equal(avant.status, 403);
+  assert.equal((await call('GET', '/exercices/INCONNU-E99/correction', null, headers)).status, 404);
+  assert.equal((await call('GET', '/exercices/MATH-LNEXP-E02/correction')).status, 401);
+  await call('POST', '/exercices/MATH-LNEXP-E02/tentative', { programme: 'ENSEA-AS', reponse: { ids: ['zz'] }, essai: 1 }, headers);
+  assert.equal((await call('GET', '/exercices/MATH-LNEXP-E02/correction', null, headers)).status, 403, 'pas de réponse après un 1er essai');
+  await call('POST', '/exercices/MATH-LNEXP-E02/tentative', { programme: 'ENSEA-AS', reponse: { ids: ['zz'] }, essai: 2 }, headers);
+  const apres = await call('GET', '/exercices/MATH-LNEXP-E02/correction', null, headers);
+  assert.equal(apres.status, 200);
+  assert.ok(apres.body.data.cle);
+  const autre = await tokenFor('uuid-fiche-autre');
+  assert.equal((await call('GET', '/exercices/MATH-LNEXP-E02/correction', null, { 'X-Prep-Token': autre.token })).status, 403, 'autre candidat');
+});
+
 test('essai : verrou après 7 jours d’interaction distincts', { skip }, async () => {
   const { token } = await tokenFor('uuid-essai');
   const headers = { 'X-Prep-Token': token };

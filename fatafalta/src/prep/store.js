@@ -187,7 +187,7 @@ const usePrep = create((set, get) => ({
    * action locale. Tant que des actions locales attendent, la copie locale est gardée : elle
    * sera remplacée par l'état serveur après leur envoi.
    */
-  pullProgress: async () => {
+  pullProgress: async (retried = false) => {
     if (!get().token) return;
     try {
       const recu = {};
@@ -206,6 +206,17 @@ const usePrep = create((set, get) => ({
       get().persist();
     } catch (error) {
       if (!error?.response) set({ online: false });
+      // Jeton refusé (périmé, autre serveur) : sans cette reprise, la progression du serveur ne
+      // serait plus jamais relue tant qu'aucune action locale n'est envoyée. Une seule relance.
+      if (!retried && isIdentityRefused(error) && !refreshingIdentity) {
+        refreshingIdentity = true;
+        try {
+          await get().resetIdentity();
+        } finally {
+          refreshingIdentity = false;
+        }
+        if (get().token) await get().pullProgress(true);
+      }
     }
   },
 
